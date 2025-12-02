@@ -866,7 +866,7 @@ static bool __ep_remove(struct eventpoll *ep, struct epitem *epi, bool force)
 static void ep_remove_safe(struct eventpoll *ep, struct epitem *epi)
 {
 	// PATCH 
-	WARN_ON_ONCE(__ep_remove(ep, epi, false))
+	WARN_ON_ONCE(__ep_remove(ep, epi, false));
 	// if (__ep_remove(ep, epi, false))
 	// 	WARN_ON_ONCE(ep_refcount_dec_and_test(ep));
 }
